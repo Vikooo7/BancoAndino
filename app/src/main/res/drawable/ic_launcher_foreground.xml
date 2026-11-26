@@ -1,13 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono de Banco Andino: el edificio clásico de un banco (frontón, cuatro columnas y escalinata),
+     con la silueta de los Andes en el frontón. Todo dentro de la zona segura del ícono adaptable. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Frontón -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,28 A26,26 0 1,0 54,80 A26,26 0 1,0 54,28 Z" />
+        android:pathData="M54,29 L79,42 L29,42 Z" />
+    <!-- Los Andes en el frontón -->
     <path
         android:fillColor="#0D47A1"
-        android:pathData="M54,38 A16,16 0 1,0 54,70 A16,16 0 1,0 54,38 Z" />
+        android:pathData="M43,40.5 L49.5,34.5 L52.5,37.5 L56.5,33 L65,40.5 Z" />
+    <!-- Arquitrabe -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,44 h48 v4 h-48 Z" />
+    <!-- Columnas -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34.8,50 h6 v20 h-6 Z M45.6,50 h6 v20 h-6 Z M56.4,50 h6 v20 h-6 Z M67.2,50 h6 v20 h-6 Z" />
+    <!-- Escalinata -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,72 h48 v4 h-48 Z M27,77.5 h54 v3.5 h-54 Z" />
 </vector>
