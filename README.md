@@ -17,6 +17,29 @@ La versión de la Semana 2 queda en `respaldo-semana2/` (no se sube al repositor
 Un pago repetido (por ejemplo, si se corta la red y se vuelve a tocar "Pagar") **no se cobra dos veces**:
 cada confirmación lleva un identificador único.
 
+## Arquitectura
+
+App más simple que las de RutaLog (sin Room ni cola): todo pasa en línea contra el núcleo del banco.
+
+```mermaid
+flowchart LR
+  UI["ui<br>(Compose)"] --> VM["viewmodel"]
+  VM --> REPO["data/BancoRepository.kt"]
+  REPO --> API["data/BancoApi.kt<br>Retrofit"]
+  REPO --> S["data/Sesion.kt<br>(sesión cifrada)"]
+  API -->|HTTPS| NUCLEO["Núcleo Banco Andino<br>/banco (Vercel)"]
+  NUCLEO --> NEON[("Neon<br>tablas banco_*")]
+  RUTALOG["API RutaLog"] -->|x-banco-clave| NUCLEO
+```
+
+## Capturas
+
+| Saldo y movimientos | Confirmar pago QR | Comprobante | Cuenta del destinatario |
+|---|---|---|---|
+| <img src="docs/capturas/02-banco-panel-andina.jpg" width="200"> | <img src="docs/capturas/12-banco-confirmar-pago.jpg" width="200"> | <img src="docs/capturas/13-banco-comprobante.jpg" width="200"> | <img src="docs/capturas/24-banco-cliente1-semana2.jpg" width="200"> |
+
+> Capturas de las pruebas en celular (18/11/2026), antes del rediseño visual final; el flujo es el mismo.
+
 ## Cuentas de prueba (clave `banco2026`)
 
 | Usuario | Titular | Para qué sirve en la demostración |
@@ -42,7 +65,7 @@ Las apps de RutaLog **nunca** llaman al banco: solo la API de RutaLog, por HTTP 
 | `POST /banco/api/clientes/login`, `GET /banco/api/clientes/yo`, `/banco/api/qr/...` | Esta app |
 | `https://app-api-rutalog.vercel.app/banco/comite` | Web del comité de créditos (clave de prueba `comite2026`) |
 
-## Cómo abrirla
+## Cómo ejecutarla
 
 **Lo más rápido:** descargar `BancoAndino-Billetera.apk` desde **Releases** (columna derecha de esta página), permitir
 "instalar apps de origen desconocido" y abrirla. Usa el banco publicado en `https://app-api-rutalog.vercel.app`.
